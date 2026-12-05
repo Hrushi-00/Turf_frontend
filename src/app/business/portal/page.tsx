@@ -7,6 +7,7 @@ import { businessApi } from "@/src/services/businessApiService";
 import { platformApi } from "@/src/services/platformService";
 import { isBusinessLoggedIn, logout } from "@/src/services/authService";
 import type { ApiRecord } from "@/src/types/apiRecord";
+import { Spinner } from "@/src/app/components/Skeleton";
 
 type Row = ApiRecord;
 type Section = "overview" | "profile" | "verification" | "turfs" | "bookings" | "reviews" | "finance" | "inbox";
@@ -15,7 +16,7 @@ const sections: { id: Section; label: string }[] = [
   { id: "verification", label: "Verification" }, { id: "turfs", label: "Turfs" },
   { id: "bookings", label: "Bookings" }, { id: "reviews", label: "Reviews" }, { id: "finance", label: "Finance & plans" }, { id: "inbox", label: "Inbox & support" },
 ];
-const panel = "rounded-2xl border border-white/10 bg-[#111613] p-5 sm:p-6";
+const panel = "rounded-2xl border border-white/10 bg-white p-5 sm:p-6";
 const field = "w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-3 text-sm text-white outline-none focus:border-lime-300/60";
 const button = "rounded-xl bg-lime-300 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-lime-200 disabled:opacity-50";
 const secondary = "rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white/80 transition hover:border-white/40";
@@ -206,7 +207,7 @@ export default function BusinessPortalPage() {
   const badge = (value: unknown) => <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/70">{String(value || "Pending").replaceAll("_", " ")}</span>;
   const list = (items: Row[], empty: string, render?: (item: Row) => React.ReactNode) => items.length ? <div className="divide-y divide-white/10">{items.map((item, index) => <div key={idOf(item) || index} className="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-0 last:pb-0"><div className="min-w-0"><p className="truncate font-semibold">{render ? render(item) : title(item)}</p><p className="mt-1 text-xs text-white/45">{item.email || item.city || item.createdAt && new Date(item.createdAt).toLocaleDateString() || ""}</p></div>{badge(item.status || item.reviewStatus || item.bookingStatus || item.paymentStatus)}</div>)}</div> : <p className="text-sm text-white/50">{empty}</p>;
 
-  return <main className="min-h-screen bg-[#080b09] px-4 pb-16 pt-8 text-white sm:px-6 lg:px-10">
+  return <main className="min-h-screen bg-black px-4 pb-16 pt-8 text-white sm:px-6 lg:px-10">
     <div className="mx-auto max-w-7xl">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div><Link href="/business" className="text-xs font-bold uppercase tracking-[.24em] text-lime-300">TurfBook Business</Link><h1 className="mt-2 text-3xl font-black">Business center</h1><p className="mt-1 text-sm text-white/50">{auth.username || auth.email || "Manage your business account"}</p></div>
@@ -215,7 +216,7 @@ export default function BusinessPortalPage() {
       <div className="mt-6 flex gap-2 overflow-x-auto pb-2">{sections.map((item) => <button key={item.id} onClick={() => setSection(item.id)} className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold ${section === item.id ? "bg-lime-300 text-black" : "bg-white/5 text-white/65 hover:bg-white/10"}`}>{item.label}</button>)}</div>
       {error && <div role="alert" className="mt-5 rounded-xl border border-red-400/30 bg-red-950/30 px-4 py-3 text-sm text-red-200">{error}</div>}
       {notice && <div role="status" className="mt-5 rounded-xl border border-lime-300/20 bg-lime-300/5 px-4 py-3 text-sm text-lime-100">{notice}</div>}
-      {loading && <p className="mt-5 animate-pulse text-sm text-white/50">Loading your business data…</p>}
+      {loading && <p role="status" className="mt-5 inline-flex items-center gap-2 text-sm text-white/60"><Spinner />Loading your business data…</p>}
 
       {section === "overview" && <div className="mt-6 space-y-5"><div className="flex flex-wrap gap-2">{[["Business review",profile.approvalStatus], ["Operations",profile.operationalStatus], ["Subscription",subscription?.status || profile.subscriptionStatus]].filter(([,value])=>value).map(([label,value])=><div key={String(label)} className="rounded-xl border border-white/10 bg-white/[.035] px-4 py-3"><p className="text-[10px] font-bold uppercase tracking-wider text-white/40">{label}</p><p className="mt-1 text-sm font-semibold">{String(value).replaceAll("_"," ")}</p></div>)}</div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{metricCards.map(([label, value]) => <article className={panel} key={String(label)}><p className="text-sm text-white/50">{label}</p><p className="mt-2 text-3xl font-black">{value}</p></article>)}</div>

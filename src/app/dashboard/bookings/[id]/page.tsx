@@ -118,7 +118,7 @@ export default function BookingDetailsPage() {
     setBusy(false);
   }
 
-  return <main className="min-h-screen bg-[#090b0a] px-5 pb-20 pt-28 text-white md:px-10">
+  return <main className="min-h-screen bg-black px-5 pb-20 pt-28 text-white md:px-10">
     <div className="mx-auto max-w-4xl">
       <Link href="/dashboard" className="text-sm text-lime-300 hover:text-lime-200">&larr; Back to dashboard</Link>
       <header className="mb-8 mt-5"><p className="text-xs font-bold uppercase tracking-[.25em] text-lime-300">Booking details</p><h1 className="mt-2 text-4xl font-black md:text-5xl">{venueName}</h1><p className="mt-2 text-zinc-400">Booking reference: {booking?.bookingNumber || booking?._id || bookingId}</p></header>

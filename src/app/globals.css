@@ -1,2 +1,292 @@
 @import "lenis/dist/lenis.css";
 @import "tailwindcss";
+
+@theme inline {
+  --color-black: var(--surface-page);
+  --color-lime-50: var(--sage-50);
+  --color-lime-100: var(--sage-100);
+  --color-lime-200: var(--sage-200);
+  --color-lime-300: var(--sage-300);
+  --color-lime-400: var(--sage-400);
+  --color-lime-500: var(--sage-500);
+  --color-lime-600: var(--sage-600);
+  --color-lime-700: var(--sage-700);
+  --color-lime-800: var(--sage-800);
+  --color-lime-900: var(--sage-900);
+  --color-lime-950: var(--sage-950);
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+  --color-gray-800: var(--gray-800);
+  --color-gray-900: var(--gray-900);
+  --color-zinc-200: var(--gray-200);
+  --color-zinc-300: var(--gray-300);
+  --color-zinc-400: var(--gray-400);
+  --color-zinc-500: var(--gray-500);
+  --color-zinc-600: var(--gray-600);
+  --color-green-300: var(--green-300);
+  --color-green-400: var(--green-400);
+  --color-red-300: var(--red-300);
+  --color-red-400: var(--red-400);
+  --color-amber-300: var(--amber-300);
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface-page: #f6f3e9;
+  --surface-panel: #fffdf7;
+  --surface-section: #efeadc;
+  --text-default: #1d2d42;
+  --text-strong: #12243b;
+  --border-subtle: rgb(40 48 57 / 14%);
+  --brand-accent: #e6ad20;
+  --brand-accent-hover: #c88e10;
+  --brand-accent-ink: #17283f;
+  --brand-focus: #a97608;
+  --promo-watermark: rgb(20 38 60 / 6%);
+  --sage-50: #fffdf7;
+  --sage-100: #f7efd9;
+  --sage-200: #f0dfa9;
+  --sage-300: #e6ad20;
+  --sage-400: #d49b16;
+  --sage-500: #ba8710;
+  --sage-600: #8b650d;
+  --sage-700: #694c0c;
+  --sage-800: #4d390f;
+  --sage-900: #332a1a;
+  --sage-950: #101a2b;
+  --gray-100: #303944;
+  --gray-200: #48515b;
+  --gray-300: #626a73;
+  --gray-400: #777d84;
+  --gray-500: #898b8b;
+  --gray-600: #a4a49f;
+  --gray-700: #d0cdc4;
+  --gray-800: #e6e2d8;
+  --gray-900: #f1eee6;
+  --green-300: #507344;
+  --green-400: #3f6334;
+  --red-300: #b94e43;
+  --red-400: #a64037;
+  --amber-300: #8b650d;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-page: #09182b;
+  --surface-panel: #10233b;
+  --surface-section: #0c1d33;
+  --text-default: #f3f6fa;
+  --text-strong: #fffefa;
+  --border-subtle: rgb(221 231 243 / 17%);
+  --brand-accent: #ffc629;
+  --brand-accent-hover: #ffd65e;
+  --brand-accent-ink: #10233b;
+  --brand-focus: #ffd65e;
+  --promo-watermark: rgb(255 198 41 / 4%);
+  --sage-50: #fffdf5;
+  --sage-100: #fff2c2;
+  --sage-200: #ffdf78;
+  --sage-300: #ffc629;
+  --sage-400: #edb217;
+  --sage-500: #d49a0c;
+  --sage-600: #b48208;
+  --sage-700: #8c6508;
+  --sage-800: #60490b;
+  --sage-900: #3c310f;
+  --sage-950: #252013;
+  --gray-100: #f3f6fa;
+  --gray-200: #dce5ef;
+  --gray-300: #c4d0df;
+  --gray-400: #a6b5c8;
+  --gray-500: #8798ae;
+  --gray-600: #71839a;
+  --gray-700: #30445c;
+  --gray-800: #1e324a;
+  --gray-900: #10233b;
+  --green-300: #a7c899;
+  --green-400: #8fbc7e;
+  --red-300: #f0a29a;
+  --red-400: #e78c82;
+  --amber-300: #e6c46f;
+}
+
+html {
+  background: var(--surface-page);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+body {
+  background: var(--surface-page);
+  color: var(--text-default);
+}
+
+.text-white {
+  color: var(--text-default) !important;
+}
+
+.text-lime-100,
+.text-lime-200 {
+  color: var(--sage-600) !important;
+}
+
+.text-black {
+  color: var(--text-strong) !important;
+}
+
+.cta-primary.text-black {
+  color: var(--brand-accent-ink) !important;
+}
+
+.bg-lime-300.text-black,
+.bg-lime-400.text-black {
+  color: var(--brand-accent-ink) !important;
+}
+
+[class*="border-white"] {
+  border-color: var(--border-subtle) !important;
+}
+
+.bg-white {
+  background-color: var(--surface-panel) !important;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--surface-panel) 92%, transparent) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.glass a:hover,
+.glass button:hover {
+  color: var(--brand-accent-hover) !important;
+}
+
+.hero-section [class*="text-white"] {
+  color: #fffefa !important;
+}
+
+.hero-section h1 {
+  color: #fffefa !important;
+  text-shadow: 0 2px 18px rgb(9 24 43 / 48%);
+}
+
+.hero-section h1 .stat-num {
+  color: #dce4cf !important;
+}
+
+.hero-section .cta-secondary {
+  border-color: rgb(255 254 250 / 78%) !important;
+  background: rgb(9 24 43 / 28%);
+  color: #fffefa !important;
+}
+
+.hero-section .cta-secondary:hover {
+  background: rgb(9 24 43 / 48%);
+  border-color: #fffefa !important;
+}
+
+.sport-photo-card h3,
+.sport-photo-card p,
+.sport-photo-card .text-white {
+  color: #fffefa !important;
+}
+
+.sport-photo-card .text-gray-300 {
+  color: #edf1e5 !important;
+}
+
+.hero-section .text-gray-300 {
+  color: #edf1e5 !important;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-accent) 24%, transparent);
+  color: var(--text-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-focus);
+  outline-offset: 3px;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--surface-page) !important;
+}
+
+:root[data-theme="dark"] .cta-primary {
+  background: var(--brand-accent) !important;
+  color: var(--brand-accent-ink) !important;
+  box-shadow: 0 4px 16px rgb(255 198 41 / 20%);
+}
+
+:root[data-theme="dark"] .bg-lime-300.text-black,
+:root[data-theme="dark"] .bg-lime-400.text-black {
+  color: #10233b !important;
+}
+
+:root[data-theme="dark"] .cta-primary:hover {
+  background: var(--brand-accent-hover) !important;
+}
+
+:root[data-theme="dark"] .cta-secondary {
+  border-color: var(--brand-accent) !important;
+  color: var(--brand-accent) !important;
+}
+
+:root[data-theme="dark"] .glass {
+  background: rgb(9 24 43 / 90%) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--surface-page) !important;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--brand-accent) !important;
+}
+
+:root[data-theme="dark"] .text-lime-100,
+:root[data-theme="dark"] .text-lime-200 {
+  color: var(--sage-200) !important;
+}
+
+.nav-over-hero .text-gray-300,
+.nav-over-hero .text-white {
+  color: #fffefa !important;
+}
+
+.nav-over-hero .text-lime-200,
+.nav-over-hero .text-lime-300 {
+  color: #fffefa !important;
+}
+
+.nav-over-hero form[role="search"] {
+  background: rgb(23 32 19 / 48%);
+  border-color: rgb(255 254 250 / 38%);
+}
+
+.nav-over-hero form[role="search"] input::placeholder {
+  color: rgb(255 254 250 / 76%);
+}
+
+.nav-over-hero button.text-lime-200 {
+  border-color: rgb(255 254 250 / 55%);
+}
+
+.nav-over-hero button[aria-label^="Switch to"] {
+  color: #fffefa;
+  border-color: rgb(255 254 250 / 40%);
+}

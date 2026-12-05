@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { loginByRole, userGoogleLogin } from "@/src/services/authService";
 import { getBusinessOnboardingResumePath } from "@/src/services/businessOnboarding";
 import GoogleSignInButton from "@/src/app/auth/GoogleSignInButton";
+import { Spinner } from "@/src/app/components/Skeleton";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -62,32 +63,38 @@ export default function LoginPage() {
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap');
 
         .glass{
-          background: rgba(255,255,255,.04);
+          background: rgba(255,254,250,.92);
           backdrop-filter: blur(8px);
-          border: 1px solid rgba(255,255,255,.08);
+          border: 1px solid rgba(20,38,60,.14);
+        }
+
+        .auth-card{
+          background: var(--surface-panel);
+          color: var(--text-default);
+          border-color: var(--border-subtle);
         }
 
         .cta-primary{
-          background: #ffffff;
-          color: #0B0B0B;
+          background: var(--brand-accent);
+          color: #fffefa;
           transition:all .3s;
-          box-shadow: 0 4px 12px rgba(255,255,255,.15);
+          box-shadow: 0 4px 12px rgba(244,180,0,.15);
         }
         .cta-primary:hover{
-          background: #f0f0f0;
-          box-shadow: 0 8px 20px rgba(255,255,255,.2);
+          background: var(--brand-accent-hover);
+          box-shadow: 0 8px 20px rgba(244,180,0,.2);
           transform: translateY(-2px);
         }
 
         .input-field{
-          background: rgba(255,255,255,.03);
-          border: 1px solid rgba(255,255,255,.1);
+          background: color-mix(in srgb, var(--surface-page) 45%, var(--surface-panel));
+          border: 1px solid var(--border-subtle);
           transition: all .3s;
         }
         .input-field:focus{
-          background: rgba(255,255,255,.06);
-          border-color: rgba(255,255,255,.5);
-          box-shadow: 0 0 0 3px rgba(255,255,255,.1);
+          background: var(--surface-panel);
+          border-color: var(--brand-focus);
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-focus) 20%, transparent);
         }
       `}</style>
 
@@ -96,7 +103,7 @@ export default function LoginPage() {
       <div className="pointer-events-none absolute right-0 top-1/4 z-0 h-96 w-96 bg-white/3 blur-3xl"/>
       <div className="pointer-events-none absolute bottom-1/4 left-0 z-0 h-96 w-96 bg-white/2 blur-3xl"/>
 
-      <div className="relative z-10 my-auto w-full max-w-md rounded-2xl border border-white/10 bg-[#0b0b0b]/95 p-6 shadow-2xl sm:p-8">
+      <div className="auth-card relative z-10 my-auto w-full max-w-md rounded-2xl border border-white/10 p-6 shadow-2xl sm:p-8">
         {/* Header */}
         <div className="mb-8 text-center">
           <h1 style={{ fontFamily: "'Bebas Neue', sans-serif" }} className="text-4xl tracking-wide mb-2">Welcome Back</h1>
@@ -169,7 +176,7 @@ export default function LoginPage() {
             disabled={loading}
             className="cta-primary w-full py-3 rounded-lg font-black text-black text-lg transition-all disabled:opacity-50"
           >
-            {loading ? "Signing in..." : "SIGN IN"}
+            {loading ? <span className="inline-flex items-center justify-center gap-2"><Spinner />Signing in...</span> : "SIGN IN"}
           </button>
         </form>
 

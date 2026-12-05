@@ -88,19 +88,19 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-black text-white min-h-screen overflow-x-hidden" style={{ fontFamily:"'Poppins','Bebas Neue',sans-serif", backgroundColor:"#0B0B0B" }}>
+    <div className="bg-black text-white min-h-screen overflow-x-hidden" style={{ fontFamily:"'Poppins','Bebas Neue',sans-serif" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap');
         *{box-sizing:border-box;}
         ::-webkit-scrollbar{width:8px}
-        ::-webkit-scrollbar-track{background:#0B0B0B}
-        ::-webkit-scrollbar-thumb{background:#ffffff;border-radius:99px}
+        ::-webkit-scrollbar-track{background:#f5f7f0}
+        ::-webkit-scrollbar-thumb{background:var(--brand-accent);border-radius:99px}
 
         body { font-family: 'Poppins', sans-serif; }
         h1, h2, h3, .heading { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-weight: 700; }
 
         .stat-num{
-          color: #ffffff;
+          color: var(--brand-accent);
           font-weight: 900;
         }
 
@@ -118,32 +118,32 @@ export default function Home() {
         @keyframes livepulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.2)}}
 
         .cta-primary{
-          background: #ffffff;
-          color: #0B0B0B;
+          background: var(--brand-accent);
+          color: #fffefa;
           position:relative;overflow:hidden;transition:all .3s;
-          box-shadow: 0 4px 12px rgba(255,255,255,.2);
+          box-shadow: 0 4px 12px rgba(244,180,0,.2);
         }
         .cta-primary:hover{
-          background: #f0f0f0;
-          box-shadow: 0 8px 20px rgba(255,255,255,.3);
+          background: var(--brand-accent-hover);
+          box-shadow: 0 8px 20px rgba(244,180,0,.3);
           transform: translateY(-2px);
         }
 
         .cta-secondary{
-          border: 2px solid #ffffff;
-          color: #ffffff;
+          border: 2px solid var(--brand-accent);
+          color: var(--brand-accent);
           transition: all .3s;
           position: relative;
         }
         .cta-secondary:hover{
-          background: rgba(255,255,255,.08);
-          box-shadow: 0 4px 12px rgba(255,255,255,.15);
+          background: rgba(244,180,0,.14);
+          box-shadow: 0 4px 12px rgba(244,180,0,.15);
         }
 
         .glass{
-          background: rgba(255,255,255,.04);
+          background: rgba(255,254,250,.92);
           backdrop-filter: blur(8px);
-          border: 1px solid rgba(255,255,255,.08);
+          border: 1px solid rgba(20,38,60,.14);
         }
 
         .energy-pulse{animation:energypulse 2s ease-in-out infinite}
@@ -151,13 +151,13 @@ export default function Home() {
       `}</style>
 
       {/* HERO SECTION */}
-      <section className="relative min-h-screen flex items-center px-6 lg:px-16 pt-24 pb-20 overflow-hidden">
+      <section className="hero-section relative min-h-screen flex items-center px-6 lg:px-16 pt-24 pb-20 overflow-hidden">
         {/* Background image with overlay */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-br from-slate-900/60 via-black/25 to-slate-900/60"/>
           <Image
-            src="https://static.vecteezy.com/system/resources/thumbnails/051/434/372/small/football-field-at-night-with-illuminated-goalposts-and-fresh-green-turf-under-stadium-lights-photo.jpeg"
-            alt="Football field at night"
+            src="/Twilight Cricket Match Under Floodlights.png"
+            alt="Cricket match at twilight under stadium floodlights"
             fill
             priority
             sizes="100vw"
@@ -167,7 +167,7 @@ export default function Home() {
               filter: "brightness(0.68) saturate(0.92) contrast(1.05)",
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/55"/>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#09182b]/55 via-[#09182b]/25 to-[#09182b]/65"/>
           <div className="absolute inset-0 bg-black/10 backdrop-blur-[1px]"/>
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 blur-3xl pointer-events-none"/>
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/3 blur-3xl pointer-events-none"/>
@@ -237,11 +237,11 @@ export default function Home() {
               <Link
                 key={sport.name}
                 href="/dashboard/booking/turfs"
-                className="au group relative flex h-56 flex-col justify-end overflow-hidden rounded-xl border border-gray-700 bg-black text-left transition-all duration-300 hover:border-white/50"
+                className="sport-photo-card au group relative flex h-56 flex-col justify-end overflow-hidden rounded-xl border border-gray-700 bg-black text-left transition-all duration-300 hover:border-white/50"
                 style={{ animationDelay: `${0.1 + i * 0.08}s` }}
               >
                 <Image src={sport.image} alt={`${sport.name} players`} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/5" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c1d33]/92 via-[#0c1d33]/30 to-transparent" />
                 <div className="relative z-10 p-5">
                   <h3 className="heading mb-1 text-xl font-black">{sport.name}</h3>
                   <p className="text-sm text-gray-300">{sport.count}</p>
@@ -255,10 +255,10 @@ export default function Home() {
 
       {/* FEATURE PROMO SECTION */}
       <section className="relative flex min-h-screen items-stretch px-0 py-0">
-        <div className="relative grid min-h-screen w-full max-w-none overflow-hidden border-0 bg-[#10120f] lg:grid-cols-[.85fr_1.15fr]">
+        <div className="relative grid min-h-screen w-full max-w-none overflow-hidden border-0 bg-black lg:grid-cols-[.85fr_1.15fr]">
           <div className="relative flex flex-col items-start justify-center overflow-hidden p-8 sm:p-12 lg:p-20 xl:p-28">
             <div className="absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-lime-300/10 blur-3xl" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-8 -left-4 select-none text-[9rem] font-black leading-none text-white/[.025] sm:text-[13rem]">PLAY</div>
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-8 -left-4 select-none text-[9rem] font-black leading-none text-[var(--promo-watermark)] sm:text-[13rem]">PLAY</div>
             <div className="relative z-10">
               <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[.28em] text-lime-300">
                 <span className="h-px w-8 bg-lime-300" /> TurfBook Sports Club
@@ -288,8 +288,9 @@ export default function Home() {
       <div className="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mx-6 lg:mx-16"/>
 
       {/* FEATURED TURFS SECTION */}
-      <section className="px-6 lg:px-16 py-24">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative overflow-hidden px-6 py-24 lg:px-16">
+        <div aria-hidden="true" className="pointer-events-none absolute right-5 top-8 select-none font-black leading-none text-[var(--promo-watermark)] text-[5rem] sm:right-10 sm:text-[8rem] lg:right-16 lg:text-[10rem]">TURFS</div>
+        <div className="relative z-10 mx-auto max-w-7xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
               <span className="inline-flex items-center gap-2 text-xs text-white font-black tracking-widest uppercase mb-4 heading">
@@ -379,7 +380,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="mb-12 text-center sm:mb-16">
             <span className="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-lime-300/20 bg-lime-300/[.06] px-4 py-2 text-[10px] font-black uppercase tracking-[.24em] text-lime-200 heading sm:text-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_12px_rgba(190,242,100,.9)]"/> Made for game day
+              <span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_12px_rgba(255,198,41,.9)]"/> Made for game day
             </span>
             <h2 className="heading mb-4 text-4xl tracking-tight sm:text-5xl md:text-6xl">Built for Players</h2>
             <p className="mx-auto max-w-2xl text-sm leading-relaxed text-gray-400 sm:text-lg">Everything you need to find your next game, book a great venue, and get straight to play.</p>
@@ -387,7 +388,7 @@ export default function Home() {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {features.map((f,i)=>(
-              <div key={f.title} className="au group relative min-h-60 overflow-hidden rounded-2xl border border-white/10 bg-[#111] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime-200/40 hover:bg-[#151713] sm:p-7" style={{ animationDelay: `${0.1 + i * 0.12}s` }}>
+              <div key={f.title} className="au group relative min-h-60 overflow-hidden rounded-2xl border border-white/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime-200/40 hover:bg-lime-100 sm:p-7" style={{ animationDelay: `${0.1 + i * 0.12}s` }}>
                 <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-lime-200/70 to-transparent opacity-60 transition-opacity group-hover:opacity-100"/>
                 <span className="absolute -right-6 -top-10 select-none font-black italic leading-none text-white/[.025] heading text-[9rem]">{String(i + 1).padStart(2, "0")}</span>
                 <div className="relative mb-8 flex items-center justify-between">
@@ -406,12 +407,12 @@ export default function Home() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="relative overflow-hidden border-y border-white/10 bg-[#0b0c09] px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
-        <div className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(ellipse at 50% 0%, rgba(190,242,100,.09), transparent 55%)" }}/>
+      <section className="relative overflow-hidden border-y border-white/10 bg-[var(--surface-section)] px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
+        <div className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(ellipse at 50% 0%, rgba(255,198,41,.09), transparent 55%)" }}/>
         <div className="relative mx-auto max-w-7xl">
           <div className="mb-12 text-center sm:mb-16">
             <span className="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-lime-300/20 bg-lime-300/[.06] px-4 py-2 text-[10px] font-black uppercase tracking-[.24em] text-lime-200 heading sm:text-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_12px_rgba(190,242,100,.9)]"/> Your game starts here
+              <span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_12px_rgba(255,198,41,.9)]"/> Your game starts here
             </span>
             <h2 className="heading mb-4 text-4xl tracking-tight sm:text-5xl md:text-6xl">Play in 3 Steps</h2>
             <p className="mx-auto max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">From finding your venue to kickoff, booking your next game is easy.</p>
@@ -423,12 +424,12 @@ export default function Home() {
               {icon:"02",t:"Pick a Slot",   d:"Browse real-time availability and choose the perfect date and time."},
               {icon:"03",t:"Confirm & Play",d:"Secure payment and instant confirmation. Ready to dominate the game!"},
             ].map((s,i)=>(
-              <div key={s.t} className="au group relative overflow-hidden rounded-2xl border border-white/10 bg-[#11120f] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime-200/35 sm:p-7 md:min-h-72 md:text-center" style={{ animationDelay: `${0.1 + i * 0.15}s` }}>
+              <div key={s.t} className="au group relative overflow-hidden rounded-2xl border border-white/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime-200/35 sm:p-7 md:min-h-72 md:text-center" style={{ animationDelay: `${0.1 + i * 0.15}s` }}>
                 <div className="absolute right-4 top-0 select-none font-black italic leading-none text-white/[.035] heading text-[8rem]">{s.icon}</div>
                 <div className="relative mb-6 flex items-center gap-4 md:mb-8 md:flex-col md:gap-0">
-                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-lime-200/30 bg-[#171b12] text-lg font-black text-lime-200 shadow-[0_0_24px_rgba(190,242,100,.08)] transition-all group-hover:border-lime-200/60 group-hover:bg-lime-200/10">
+                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-lime-200/30 bg-[var(--brand-accent)] text-lg font-black text-[var(--brand-accent-ink)] shadow-[0_0_24px_rgba(255,198,41,.12)] transition-all group-hover:border-lime-200/60">
                     {s.icon}
-                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-lime-200 text-[10px] font-black text-black">{i+1}</span>
+                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--surface-section)] text-[10px] font-black text-[var(--text-strong)]">{i+1}</span>
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-[.2em] text-gray-500 md:mt-4">Step {String(i + 1).padStart(2, "0")}</span>
                 </div>
@@ -443,10 +444,10 @@ export default function Home() {
 
       {/* CTA SECTION */}
       <section className="relative overflow-hidden px-5 py-16 sm:px-8 sm:py-24 lg:px-16">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(190,242,100,.10),transparent_58%)]"/>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,198,41,.10),transparent_58%)]"/>
         <div className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-px max-w-5xl -translate-y-1/2 bg-gradient-to-r from-transparent via-lime-200/20 to-transparent"/>
 
-        <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#10120e] px-5 py-12 text-center shadow-[0_30px_100px_rgba(0,0,0,.5)] sm:px-10 sm:py-16 md:px-16 md:py-20">
+        <div className="relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-black px-5 py-12 text-center shadow-[0_30px_100px_rgba(0,0,0,.5)] sm:px-10 sm:py-16 md:px-16 md:py-20">
           <div className="pointer-events-none absolute inset-0 opacity-20" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)", backgroundSize: "48px 48px", maskImage: "linear-gradient(to bottom, black, transparent 85%)" }}/>
           <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full border border-lime-200/10 sm:h-96 sm:w-96"/>
           <div className="pointer-events-none absolute -right-8 -top-16 h-48 w-48 rounded-full border border-lime-200/[.07] sm:h-80 sm:w-80"/>
@@ -493,7 +494,7 @@ export default function Home() {
               <h4 className="heading text-sm font-black mb-4 text-white">PRODUCT</h4>
               <div className="space-y-2">
                 {["Explore Turfs","How it Works","Pricing"].map(l=>(
-                  <a key={l} href="#" className="text-gray-500 text-sm hover:text-white transition-colors block">{l}</a>
+                  <a key={l} href="#" className="text-gray-500 text-sm hover:text-[var(--brand-accent-hover)] transition-colors block">{l}</a>
                 ))}
               </div>
             </div>
@@ -501,7 +502,7 @@ export default function Home() {
               <h4 className="heading text-sm font-black mb-4 text-white">COMPANY</h4>
               <div className="space-y-2">
                 {["About","Blog","Careers"].map(l=>(
-                  <a key={l} href="#" className="text-gray-500 text-sm hover:text-white transition-colors block">{l}</a>
+                  <a key={l} href="#" className="text-gray-500 text-sm hover:text-[var(--brand-accent-hover)] transition-colors block">{l}</a>
                 ))}
               </div>
             </div>
@@ -509,7 +510,7 @@ export default function Home() {
               <h4 className="heading text-sm font-black mb-4 text-white">LEGAL</h4>
               <div className="space-y-2">
                 {["Privacy","Terms","Support"].map(l=>(
-                  <a key={l} href="#" className="text-gray-500 text-sm hover:text-white transition-colors block">{l}</a>
+                  <a key={l} href="#" className="text-gray-500 text-sm hover:text-[var(--brand-accent-hover)] transition-colors block">{l}</a>
                 ))}
               </div>
             </div>
@@ -521,7 +522,7 @@ export default function Home() {
             <p className="text-gray-600 text-xs">© 2025 TURFBOOK. All rights reserved. | Crafted for champions.</p>
             <div className="flex gap-4">
               {["Twitter","Instagram","Facebook"].map(l=>(
-                <a key={l} href="#" className="text-white hover:text-gray-400 transition-colors text-xs font-bold">{l}</a>
+                <a key={l} href="#" className="text-white hover:text-[var(--brand-accent-hover)] transition-colors text-xs font-bold">{l}</a>
               ))}
             </div>
           </div>

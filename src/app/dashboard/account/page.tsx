@@ -179,7 +179,7 @@ export default function UserAccountPage() {
   const fieldClass = "mt-2 w-full rounded-lg border border-white/10 bg-black px-4 py-3 text-white outline-none focus:border-lime-300";
   const buttonClass = "rounded-lg bg-lime-300 px-4 py-3 font-bold text-black hover:bg-lime-200 disabled:opacity-50";
 
-  return <main className="min-h-screen bg-[#090b0a] px-5 pb-20 pt-28 text-white md:px-10">
+  return <main className="min-h-screen bg-black px-5 pb-20 pt-28 text-white md:px-10">
     <div className="mx-auto max-w-7xl">
       <Link href="/dashboard" className="text-sm text-lime-300 hover:text-lime-200">← Dashboard</Link>
       <div className="mb-8 mt-5"><p className="text-xs font-bold uppercase tracking-[.25em] text-lime-300">Customer account</p><h1 className="mt-2 text-4xl font-black md:text-5xl">Your activity & settings</h1><p className="mt-2 text-zinc-400">Bookings, payments, rewards and support in one place.</p></div>

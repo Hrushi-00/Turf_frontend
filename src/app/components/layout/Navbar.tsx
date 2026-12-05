@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useState, useEffect, useRef } from "react";
 import { getCurrentUser, isUserLoggedIn, logout } from "@/src/services/authService";
@@ -15,9 +16,24 @@ export default function Navbar() {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [user, setUser] = useState<ApiRecord | null>(null);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const navRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   const router = useRouter();
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("turf-theme");
+    const initialTheme = savedTheme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = initialTheme;
+    setTheme(initialTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("turf-theme", nextTheme);
+    setTheme(nextTheme);
+  };
 
   useEffect(() => {
     setUser(isUserLoggedIn() ? getCurrentUser() : null);
@@ -93,43 +109,43 @@ export default function Navbar() {
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap');
         *{box-sizing:border-box;}
         ::-webkit-scrollbar{width:8px}
-        ::-webkit-scrollbar-track{background:#0B0B0B}
-        ::-webkit-scrollbar-thumb{background:#ffffff;border-radius:99px}
+        ::-webkit-scrollbar-track{background:#f5f7f0}
+        ::-webkit-scrollbar-thumb{background:var(--brand-accent);border-radius:99px}
 
-        body { font-family: 'Poppins', sans-serif; background: #0B0B0B; }
+        body { font-family: 'Poppins', sans-serif; background: #f5f7f0; }
         h1, h2, h3, .heading { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-weight: 700; }
 
         @property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
         @keyframes spin{to{--angle:360deg}}
         .neon-border{
-          background:conic-gradient(from var(--angle),#ffffff44,#ffffff,#ffffff,#ffffff44 50%);
+          background:conic-gradient(from var(--angle),color-mix(in srgb,var(--brand-accent) 30%,transparent),var(--brand-accent),var(--sage-200),color-mix(in srgb,var(--brand-accent) 30%,transparent) 50%);
           animation:spin 4s linear infinite;padding:2px;border-radius:12px;
         }
 
         .neon-glow{
-          box-shadow: 0 0 20px rgba(255,255,255,.4), 0 0 40px rgba(255,255,255,.2);
+          box-shadow: 0 0 20px rgba(255,255,255,.4), 0 0 40px rgba(244,180,0,.2);
         }
 
         .cta-primary{
-          background: #ffffff;
-          color: #0B0B0B;
+          background: var(--brand-accent);
+          color: #fffefa;
           position:relative;overflow:hidden;transition:all .3s;
-          box-shadow: 0 4px 12px rgba(255,255,255,.15);
+          box-shadow: 0 4px 12px rgba(244,180,0,.15);
         }
         .cta-primary:hover{
-          background: #f0f0f0;
-          box-shadow: 0 8px 20px rgba(255,255,255,.2);
+          background: var(--brand-accent-hover);
+          box-shadow: 0 8px 20px rgba(244,180,0,.2);
           transform: translateY(-2px);
         }
 
         .cta-secondary{
-          border: 2px solid #ffffff;
-          color: #ffffff;
+          border: 2px solid var(--brand-accent);
+          color: var(--brand-accent);
           transition: all .3s;
           position: relative;
         }
         .cta-secondary:hover{
-          background: rgba(255,255,255,.08);
+          background: rgba(244,180,0,.14);
           box-shadow: 0 4px 12px rgba(255,255,255,.1);
         }
 
@@ -140,11 +156,17 @@ export default function Navbar() {
         }
       `}</style>
 
-      <nav ref={navRef} className={`fixed top-0 inset-x-0 z-50 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-10 2xl:px-16 py-3 sm:py-4 transition-all duration-500 ${scrollY > 20 ? "glass border-b border-white/20" : "bg-transparent"}`}>
+      <nav ref={navRef} className={`fixed top-0 inset-x-0 z-50 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-10 2xl:px-16 py-3 sm:py-4 transition-all duration-500 ${scrollY > 20 || pathname !== "/" || mobileMenuOpen || profileMenuOpen ? "glass border-b border-white/20" : "bg-transparent"} ${scrollY <= 20 && pathname === "/" && !mobileMenuOpen && !profileMenuOpen ? "nav-over-hero" : ""}`}>
         {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-lg font-black text-black sm:h-10 sm:w-10">T</div>
-          <span className="heading text-lg tracking-wider text-white sm:text-xl">TURFBOOK</span>
+        <Link href="/" aria-label="TurfVolt home" className="flex shrink-0 items-center hover:opacity-80 transition-opacity">
+          <Image
+            src={theme === "dark" ? "/TurfVolt Cricket Logo with Batsman.png" : "/TurfVolt Cricket Emblem.png"}
+            alt="TurfVolt Cricket"
+            width={160}
+            height={107}
+            priority
+            className="h-12 w-[72px] object-contain sm:h-14 sm:w-[84px]"
+          />
         </Link>
 
         {/* Desktop Nav Links */}
@@ -155,7 +177,7 @@ export default function Navbar() {
               Sports
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"><path fillRule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.09 1.03l-4.25 4.5a.75.75 0 0 1-1.09 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clipRule="evenodd" /></svg>
             </button>
-            <div className="invisible pointer-events-none absolute left-0 top-full z-50 min-w-48 translate-y-1 rounded-xl border border-white/15 bg-[#111] p-2 opacity-0 shadow-2xl transition-all group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div className="invisible pointer-events-none absolute left-0 top-full z-50 min-w-48 translate-y-1 rounded-xl border border-white/15 bg-white p-2 opacity-0 shadow-2xl transition-all group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
               {popularSports.map((sport) => (
                 <Link key={sport} href={`/dashboard/booking/turfs?sport=${encodeURIComponent(sport.toLowerCase())}`} className="block rounded-lg px-3 py-2 text-sm text-gray-300 transition hover:bg-white/10 hover:text-white">
                   {sport}
@@ -194,7 +216,7 @@ export default function Navbar() {
                 </svg>
               </button>
               {profileMenuOpen && (
-                <div className="absolute right-0 top-12 z-50 min-w-48 rounded-xl border border-white/15 bg-[#111] p-2 shadow-2xl">
+                <div className="absolute right-0 top-12 z-50 min-w-48 rounded-xl border border-white/15 bg-white p-2 shadow-2xl">
                   <p className="truncate px-3 py-2 text-xs text-gray-400">{user.name || user.email}</p>
                   <Link onClick={() => setProfileMenuOpen(false)} href="/dashboard" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">My profile</Link>
                   <Link onClick={() => setProfileMenuOpen(false)} href="/dashboard#profile-edit" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">Edit profile</Link>
@@ -212,11 +234,25 @@ export default function Navbar() {
               </Link>
             </div>
           )}
-          {!pathname.startsWith("/dashboard") && (
-            <Link href="/dashboard/booking/turfs" className="cta-primary hidden px-5 py-2.5 text-sm font-black text-black sm:inline-flex rounded-lg">
-              Book Now
-            </Link>
-          )}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            aria-pressed={theme === "dark"}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-lime-300/40 transition hover:bg-lime-300/10"
+          >
+            {theme === "light" ? (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8">
+                <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
 
           {/* Mobile Menu Button */}
           <button
@@ -252,11 +288,6 @@ export default function Navbar() {
               </details>
               <Link onClick={() => setMobileMenuOpen(false)} href="/dashboard/booking/turfs" className="text-sm text-gray-400 hover:text-white transition-colors">Turfs / Search</Link>
               <Link onClick={() => setMobileMenuOpen(false)} href="/" className="text-sm text-gray-400 hover:text-white transition-colors">Pricing</Link>
-              {!pathname.startsWith("/dashboard") && (
-                <Link href="/dashboard/booking/turfs" onClick={() => setMobileMenuOpen(false)} className="cta-primary inline-flex w-full justify-center rounded-lg px-5 py-3 text-sm font-black text-black sm:hidden">
-                  Book Now
-                </Link>
-              )}
               <form onSubmit={submitSearch} role="search" className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/[.06] px-3 py-2 focus-within:border-lime-300/70">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-gray-400" stroke="currentColor" strokeWidth="2"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" strokeLinecap="round" /></svg>
                 <input aria-label="Search turfs" value={searchValue} onChange={(event) => setSearchValue(event.target.value)} placeholder="Search turfs" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-500" />

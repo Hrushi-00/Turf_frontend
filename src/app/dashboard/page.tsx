@@ -112,20 +112,20 @@ export default function DashboardPage() {
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap');
 
         .glass{
-          background: rgba(255,255,255,.04);
+          background: rgba(255,254,250,.92);
           backdrop-filter: blur(8px);
-          border: 1px solid rgba(255,255,255,.08);
+          border: 1px solid rgba(20,38,60,.14);
         }
 
         .cta-primary{
-          background: #ffffff;
-          color: #0B0B0B;
+          background: var(--brand-accent);
+          color: #fffefa;
           transition:all .3s;
-          box-shadow: 0 4px 12px rgba(255,255,255,.15);
+          box-shadow: 0 4px 12px rgba(244,180,0,.15);
         }
         .cta-primary:hover{
-          background: #f0f0f0;
-          box-shadow: 0 8px 20px rgba(255,255,255,.2);
+          background: var(--brand-accent-hover);
+          box-shadow: 0 8px 20px rgba(244,180,0,.2);
           transform: translateY(-2px);
         }
 
@@ -134,8 +134,8 @@ export default function DashboardPage() {
           border-b-2 border-transparent;
         }
         .tab-btn.active{
-          border-b-color: #ffffff;
-          color: #ffffff;
+          border-b-color: var(--brand-accent);
+          color: var(--brand-accent);
         }
 
         .booking-card{
@@ -143,7 +143,7 @@ export default function DashboardPage() {
         }
         .booking-card:hover{
           transform: translateY(-4px);
-          border-color: rgba(255,255,255,.3);
+          border-color: rgba(244,180,0,.45);
         }
       `}</style>
 

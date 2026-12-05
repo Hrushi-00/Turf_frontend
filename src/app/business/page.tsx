@@ -573,7 +573,7 @@ export default function BusinessDashboardPage() {
     <div className="min-h-screen bg-black text-white pt-8 px-6 pb-20 lg:px-16">
       {showBusinessProfilePopup && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 px-5 py-8" onClick={() => setShowBusinessProfilePopup(false)}>
-          <section role="dialog" aria-modal="true" aria-labelledby="business-profile-required-title" className="w-full max-w-md rounded-2xl border border-white/10 bg-[#10120e] p-6 shadow-2xl sm:p-8" onClick={(event) => event.stopPropagation()}>
+          <section role="dialog" aria-modal="true" aria-labelledby="business-profile-required-title" className="w-full max-w-md rounded-2xl border border-white/10 bg-black p-6 shadow-2xl sm:p-8" onClick={(event) => event.stopPropagation()}>
             <p className="text-xs font-bold uppercase tracking-[.2em] text-lime-200">Business profile required</p>
             <h2 id="business-profile-required-title" className="mt-3 text-xl font-black leading-snug">Complete your business profile before adding a turf</h2>
             <p className="mt-2 text-sm text-white/60">Add your business details and address, then return here to submit the turf.</p>
@@ -587,7 +587,7 @@ export default function BusinessDashboardPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="subscription-required-title"
-            className="w-full max-w-md rounded-2xl border border-white/10 bg-[#10120e] p-6 shadow-2xl sm:p-8"
+            className="w-full max-w-md rounded-2xl border border-white/10 bg-black p-6 shadow-2xl sm:p-8"
             onClick={(event) => event.stopPropagation()}
           >
             <p className="text-xs font-bold uppercase tracking-[.2em] text-lime-200">Subscription required</p>

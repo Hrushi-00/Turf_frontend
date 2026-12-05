@@ -498,7 +498,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {turfFormOpen && <div className="fixed inset-0 z-[100] overflow-y-auto bg-black/80 px-4 py-8 sm:px-6">
-        <section className="mx-auto max-w-5xl rounded-3xl border border-white/10 bg-[#10120e] p-6 shadow-2xl backdrop-blur-xl">
+        <section className="mx-auto max-w-5xl rounded-3xl border border-white/10 bg-black p-6 shadow-2xl backdrop-blur-xl">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div><p className="text-xs uppercase tracking-[0.3em] text-white/50">Turf management</p><h2 className="mt-2 text-2xl font-black">Create or update turf</h2></div>
             <button type="button" onClick={() => { setTurfFormOpen(false); setEditTurfId(null); }} className="rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold text-white/80 hover:bg-white/10">Close</button>

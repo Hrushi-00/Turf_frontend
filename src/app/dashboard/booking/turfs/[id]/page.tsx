@@ -95,7 +95,7 @@ export default function TurfDetailsPage() {
   const reviewCount = turf?.reviewCount ?? reviewRatings.length;
 
   return (
-    <main className="min-h-screen bg-[#090b0a] px-5 pb-20 pt-28 text-white md:px-10">
+    <main className="min-h-screen bg-black px-5 pb-20 pt-28 text-white md:px-10">
       <div className="mx-auto max-w-6xl">
         <Link href="/dashboard/booking/turfs" className="text-sm text-lime-300 hover:text-lime-200">← Back to turfs</Link>
         {loading ? <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_1fr]" aria-label="Loading turf details"><div className="space-y-5"><Skeleton className="h-[280px] w-full md:h-[420px]" /><Skeleton className="h-40 w-full" /><Skeleton className="h-32 w-full" /></div><div className="space-y-5"><Skeleton className="h-48 w-full" /><Skeleton className="h-40 w-full" /></div></div>

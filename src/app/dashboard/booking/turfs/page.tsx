@@ -218,14 +218,14 @@ export default function BookingTurfsPage() {
                     {item.description && <p className="mt-3 line-clamp-2 text-sm text-gray-400">{item.description}</p>}
                     <div className="my-5"><p className="text-2xl font-black">₹{item.price}<span className="ml-2 text-xs font-normal text-gray-500">per hour</span></p>{item.slots && <p className="mt-1 text-xs text-gray-500">{item.slots}</p>}</div>
                     <Link href={`/dashboard/booking/turfs/${encodeURIComponent(item.id)}`} className="mb-3 block rounded-lg border border-white/20 py-3 text-center text-sm font-bold text-white hover:border-lime-300">VIEW DETAILS</Link>
-                    <Link href={`/dashboard/booking?turf=${encodeURIComponent(item.id)}`} className="block rounded-lg bg-white py-3 text-center font-black text-black">BOOK NOW</Link>
+                    <Link href={`/dashboard/booking?turf=${encodeURIComponent(item.id)}`} className="block rounded-lg bg-[var(--brand-accent)] py-3 text-center font-black text-[var(--brand-accent-ink)] transition hover:bg-[var(--brand-accent-hover)]">BOOK NOW</Link>
                   </div>
                 </article>)}
         </section>
 
         <div className="mt-10 flex items-center justify-center gap-4">
-          <button disabled={page <= 1 || loading} onClick={() => setPage((current) => current - 1)} className="rounded-lg border border-white/20 px-5 py-3 font-bold disabled:opacity-40">Previous</button>
-          <button disabled={!hasNextPage || loading} onClick={() => setPage((current) => current + 1)} className="rounded-lg border border-white/20 px-5 py-3 font-bold disabled:opacity-40">Next</button>
+          <button disabled={page <= 1 || loading} onClick={() => setPage((current) => current - 1)} className="rounded-lg border border-white/20 px-5 py-3 font-bold transition hover:border-lime-300 disabled:cursor-not-allowed disabled:text-gray-500 disabled:opacity-100">Previous</button>
+          <button disabled={!hasNextPage || loading} onClick={() => setPage((current) => current + 1)} className="rounded-lg border border-white/20 px-5 py-3 font-bold transition hover:border-lime-300 disabled:cursor-not-allowed disabled:text-gray-500 disabled:opacity-100">Next</button>
         </div>
       </div>
     </main>

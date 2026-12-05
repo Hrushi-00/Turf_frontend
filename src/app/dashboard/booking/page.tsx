@@ -6,7 +6,7 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { getTurfById } from "@/src/services/turfService";
 import { createBooking, createBookingPaymentOrder, getTurfAvailability, verifyBookingPayment } from "@/src/services/bookingService";
 import { platformApi } from "@/src/services/platformService";
-import { Skeleton } from "../../components/Skeleton";
+import { Skeleton, Spinner } from "../../components/Skeleton";
 import type { ApiRecord } from "@/src/types/apiRecord";
 
 type Turf = {
@@ -212,7 +212,7 @@ function BookingContent() {
   const nextDays = useMemo(() => Array.from({ length: 10 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return localDate(d); }), []);
 
   return (
-    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#090b0a] px-4 pb-16 pt-24 text-white sm:px-6 sm:pb-20 sm:pt-28 lg:px-10">
+    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-black px-4 pb-16 pt-24 text-white sm:px-6 sm:pb-20 sm:pt-28 lg:px-10">
       <div className="mx-auto w-full min-w-0 max-w-6xl">
         <Link href="/dashboard/booking/turfs" className="text-sm text-lime-300 hover:text-lime-200">← Browse venues</Link>
         <div className="mb-6 mt-3 sm:mb-9 sm:mt-5"><p className="text-[11px] font-bold uppercase tracking-[.2em] text-lime-300 sm:text-xs sm:tracking-[.25em]">Booking · Step 1 of 3</p><h1 className="mt-2 text-3xl font-black sm:text-4xl md:text-5xl">Choose your slot</h1><p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400 sm:text-base">Availability and price come from the venue service.</p></div>
@@ -247,7 +247,7 @@ function BookingContent() {
             <p className="text-xs font-bold uppercase tracking-[.2em] text-lime-300">Booking summary</p><h2 className="mt-3 text-xl font-bold">{turfName}</h2>
             <div className="my-5 space-y-3 border-y border-white/10 py-5 text-sm"><div className="flex items-start justify-between gap-3"><span className="shrink-0 text-zinc-400">Sport</span><span className="min-w-0 wrap-break-word text-right">{sport}</span></div><div className="flex items-start justify-between gap-3"><span className="shrink-0 text-zinc-400">Date</span><span className="min-w-0 wrap-break-word text-right">{date}</span></div><div className="flex items-start justify-between gap-3"><span className="shrink-0 text-zinc-400">Time</span><span className="min-w-0 wrap-break-word text-right">{selectedSlot || "Choose a slot"}</span></div></div>
             <p className="text-xs text-zinc-500">Indicative base rate from venue details. Final payable amount is calculated by the backend.</p><p className="mt-2 text-3xl font-black">₹{price}<span className="ml-2 text-sm font-normal text-zinc-400">/ hour</span></p>
-            <button disabled={!selectedSlot || submitting || loadingTurf} onClick={handleBooking} className="mt-5 min-h-12 w-full rounded-xl bg-lime-300 px-4 py-3 font-extrabold text-black disabled:cursor-not-allowed disabled:opacity-40 sm:mt-6 sm:min-h-14 sm:py-4">{submitting ? "Starting secure checkout…" : "Continue to payment"}</button>
+            <button disabled={!selectedSlot || submitting || loadingTurf} aria-busy={submitting} onClick={handleBooking} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-lime-300 px-4 py-3 font-extrabold text-black disabled:cursor-not-allowed disabled:opacity-40 sm:mt-6 sm:min-h-14 sm:py-4">{submitting ? <><Spinner />Starting secure checkout…</> : "Continue to payment"}</button>
             <p className="mt-3 text-center text-xs text-zinc-500">Slot confirmation is completed by the booking and payment APIs.</p>
           </aside>
         </div>
@@ -258,7 +258,7 @@ function BookingContent() {
 
 export default function BookingPage() {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-[#090b0a] px-5 pt-28 text-white">Loading booking…</main>}>
+    <Suspense fallback={<main className="min-h-screen bg-black px-5 pt-28 text-white">Loading booking…</main>}>
       <BookingContent />
     </Suspense>
   );
