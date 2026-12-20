@@ -297,6 +297,9 @@ implemented.
 
 ## API Structure
 
+Detailed API documentation is in [doc/api](./doc/api/). The Postman collections are in [doc/postman](./doc/postman/).
+
+
 The current application uses `/api` routes, including routes such as:
 
 ``` text

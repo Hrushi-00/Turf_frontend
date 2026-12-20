@@ -100,7 +100,7 @@ These endpoints manage the bookable Turf records. Turf records include gallery i
 | DELETE | `/api/business/turfs/:id` | No body | `200`: `{"success":true,"message":"Turf deleted successfully"}` |
 
 The create body follows the nested format documented in
-[ADMIN_API.md](./ADMIN_API.md#turf-administration). The business account may
+[admin-api.md](admin-api.md#turf-administration). The business account may
 only access its own turfs.
 
 ## Customer turf bookings
